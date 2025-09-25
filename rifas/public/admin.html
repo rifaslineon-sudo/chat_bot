@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Admin</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      margin-top: 170px;
+    }
+    h1 {
+      text-align: center;
+      color: #444;
+      margin-bottom: 20px;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    button {
+      padding: 12px 20px;
+      background: #667eea;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background: #5a67d8;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎟️ Panel Administrador</h1>
+
+    <form action="/logout" method="POST" style="text-align:right;">
+      <button type="submit">Cerrar sesión</button>
+    </form>
+
+    <!-- Formulario de ganador -->
+    <form id="form-ganador">
+      <input type="text" id="name" placeholder="Nombre del ganador" required>
+      <input type="text" id="number" placeholder="Número ganador (4 dígitos)" required>
+      <button type="submit">Enviar Ganador</button>
+    </form>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    const socket = io();
+
+    document.getElementById("form-ganador").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("name").value;
+      const number = document.getElementById("number").value;
+      socket.emit("nuevoGanador", { name, number });
+      alert(`Ganador enviado: ${name} - ${number}`);
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
